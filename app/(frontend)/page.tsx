@@ -12,17 +12,19 @@ import {
   AnimatedEventsList,
 } from './components'
 
-
+// Read from the database on every request. Without this the page is frozen at build time
+// and changes made in the admin panel only show up after a redeploy.
+export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
   const payloadConfig = await config
   const payload = await getPayload({ config: payloadConfig })
 
-  // Fetch featured projects
+  // Fetch every featured project (limit 0 = no limit)
   const { docs: featuredProjects } = await payload.find({
     collection: 'projects',
     where: { featured: { equals: true } },
-    limit: 3,
+    limit: 0,
     sort: '-createdAt',
   })
 

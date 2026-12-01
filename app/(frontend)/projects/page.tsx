@@ -9,6 +9,9 @@ import {
   ProjectsCTA,
 } from './ProjectsContent'
 
+// Read from the database on every request. Without this the page is frozen at build time
+// and changes made in the admin panel only show up after a redeploy.
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'Projects | CSME Concordia',
