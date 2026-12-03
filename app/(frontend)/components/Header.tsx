@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import headerLogoLight from '../../../media/12.png'
 import headerLogoDark from '../../../media/13.png'
+import { LabStatusBanner } from './LabStatusBanner'
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -43,6 +44,7 @@ export function Header() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 dark:bg-slate-950/90 dark:border-slate-800">
+        <LabStatusBanner />
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
@@ -221,8 +223,8 @@ export function Header() {
         </div>
       </div>
 
-      {/* Spacer for fixed header */}
-      <div className="h-20" />
+      {/* Spacer for fixed header (h-7 status bar + h-20 nav) */}
+      <div className="h-27" />
     </>
   )
 }
