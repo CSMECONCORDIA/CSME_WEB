@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Call the sync route
-        run: curl --fail-with-body -sS --max-time 60 -H "Authorization: Bearer $CRON_SECRET" https://csme.ecaconcordia.ca/api/cron/discord-lab-status
+        run: |
+          curl --fail-with-body -sS --max-time 60 -H "Authorization: Bearer $CRON_SECRET" https://csme.ecaconcordia.ca/api/cron/discord-lab-status
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
