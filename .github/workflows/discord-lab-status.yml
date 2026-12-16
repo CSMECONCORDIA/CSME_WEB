@@ -1,0 +1,20 @@
+name: Sync lab status to Discord
+
+# Corrects the Discord channel name if an earlier rename was rate limited or failed.
+# Runs here because Vercel's Hobby plan only allows one cron run per day.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Call the sync route
+        run: curl --fail-with-body -sS --max-time 60 -H "Authorization: Bearer $CRON_SECRET" https://csme.ecaconcordia.ca/api/cron/discord-lab-status
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
