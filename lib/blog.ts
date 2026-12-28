@@ -1,3 +1,4 @@
+import { SITE_TIME_ZONE } from './timeZone.ts'
 // Small helpers shared by the Blog collection and the /blog pages.
 
 /** "Été à l'Atelier #3!" -> "ete-a-l-atelier-3" */
@@ -12,12 +13,12 @@ export function slugify(text: string): string {
     .replace(/-+$/, '')
 }
 
-// Fixed time zone: the server runs in UTC, which would show evening posts as the next day.
+
 export function formatPostDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
-    timeZone: 'America/Toronto',
+    timeZone: SITE_TIME_ZONE,
   })
 }

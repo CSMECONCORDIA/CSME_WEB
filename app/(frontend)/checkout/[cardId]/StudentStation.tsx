@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CheckoutRow } from '@/lib/labCheckout/inventory'
 import { lockAction, scanAction } from '../actions'
+import { SITE_TIME_ZONE } from '@/lib/timeZone'
 
 type Mode = 'out' | 'in'
 type LogEntry = { id: number; status: 'pending' | 'ok' | 'error'; text: string }
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const fmtDate = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) : '-'
+  iso ? new Date(iso).toLocaleDateString('en-CA', { timeZone: SITE_TIME_ZONE, weekday: 'short', month: 'short', day: 'numeric' }) : '-'
 
 // Short beeps so the lab lead knows the result without looking at the screen.
 function beep(ok: boolean) {

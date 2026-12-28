@@ -2,6 +2,7 @@ import { getPayload, type Payload } from 'payload'
 import config from '@payload-config'
 import type { Checkout, Customer, InventoryItem } from '@/payload-types'
 import { RENEW_EVERY_SECONDS } from './session'
+import { SITE_TIME_ZONE } from '@/lib/timeZone'
 
 // Shared server-side logic for the /checkout lab pages.
 // Works directly on the existing Payload collections:
@@ -165,7 +166,7 @@ export async function checkOutOne(
 
   return {
     ok: true,
-    message: `Checked out "${item.name}". Due ${due.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' })}. ${available - 1} left.`,
+    message: `Checked out "${item.name}". Due ${due.toLocaleDateString('en-CA', { timeZone: SITE_TIME_ZONE, weekday: 'short', month: 'short', day: 'numeric' })}. ${available - 1} left.`,
   }
 }
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { SITE_TIME_ZONE } from '@/lib/timeZone'
 
 /**
  * Discord Interactions Webhook Handler
@@ -204,7 +205,7 @@ export async function POST(request: NextRequest) {
 
           const statusEmoji = status.isOpen ? '✅' : '🔒'
           const statusText = status.isOpen ? 'OPEN' : 'CLOSED'
-          const lastUpdated = status.updatedAt ? new Date(status.updatedAt).toLocaleString() : 'Never'
+          const lastUpdated = status.updatedAt ? new Date(status.updatedAt).toLocaleString('en-US', { timeZone: SITE_TIME_ZONE, timeZoneName: 'short' }) : 'Never'
 
           return NextResponse.json({
             type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,

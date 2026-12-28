@@ -6,6 +6,7 @@ import config from '@/payload.config'
 import { GearDecoration } from '../../components'
 import type { Media } from '@/payload-types'
 import { createElement, type ElementType } from 'react'
+import { SITE_TIME_ZONE } from '@/lib/timeZone'
 // Lexical rich text types
 interface LexicalTextNode {
   text?: string
@@ -152,8 +153,8 @@ export default async function ProjectPage({ params }: Props) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                   <span>
-                    {project.startDate && new Date(project.startDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                    {project.endDate && ` - ${new Date(project.endDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`}
+                    {project.startDate && new Date(project.startDate).toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, month: 'long', year: 'numeric' })}
+                    {project.endDate && ` - ${new Date(project.endDate).toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, month: 'long', year: 'numeric' })}`}
                     {project.startDate && !project.endDate && ' - Present'}
                   </span>
                 </div>

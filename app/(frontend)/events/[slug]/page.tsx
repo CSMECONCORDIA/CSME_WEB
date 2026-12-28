@@ -6,6 +6,7 @@ import config from '@/payload.config'
 import { GearDecoration } from '../../components'
 import type { Media } from '@/payload-types'
 import { createElement, type ElementType } from 'react'
+import { SITE_TIME_ZONE } from '@/lib/timeZone'
 
 // Lexical rich text types
 interface LexicalTextNode {
@@ -51,12 +52,12 @@ export async function generateMetadata({ params }: Props) {
 function formatEventDate(dateString: string) {
   const date = new Date(dateString)
   return {
-    day: date.toLocaleDateString('en-US', { day: 'numeric' }),
-    month: date.toLocaleDateString('en-US', { month: 'short' }),
-    year: date.toLocaleDateString('en-US', { year: 'numeric' }),
-    time: date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
-    weekday: date.toLocaleDateString('en-US', { weekday: 'long' }),
-    full: date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+    day: date.toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, day: 'numeric' }),
+    month: date.toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, month: 'short' }),
+    year: date.toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, year: 'numeric' }),
+    time: date.toLocaleTimeString('en-US', { timeZone: SITE_TIME_ZONE, hour: 'numeric', minute: '2-digit' }),
+    weekday: date.toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, weekday: 'long' }),
+    full: date.toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
   }
 }
 

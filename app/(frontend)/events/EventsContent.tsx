@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ReactNode } from 'react'
 import { FadeIn, StaggerContainer, StaggerItem } from '../components/ScrollAnimations'
 import { GearDecoration } from '../components/GearDecoration'
+import { SITE_TIME_ZONE } from '@/lib/timeZone'
 
 export function EventsHero() {
   return (
@@ -146,7 +147,7 @@ export function PastEventsSection({ events }: { events: PastEvent[] }) {
                       {new Date(event.date).getDate()}
                     </span>
                     <span className="text-xs uppercase tracking-wider mt-1">
-                      {new Date(event.date).toLocaleDateString('en-US', { month: 'short' })}
+                      {new Date(event.date).toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, month: 'short' })}
                     </span>
                   </div>
                   <div className="flex-1">

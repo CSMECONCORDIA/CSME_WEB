@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Project, Media } from '@/payload-types'
+import { SITE_TIME_ZONE } from '@/lib/timeZone'
 
 function getStatusBadgeClass(status: string) {
   switch (status) {
@@ -69,8 +70,8 @@ export function ProjectCard({ project }: { project: Project }) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             <span>
-              {project.startDate && new Date(project.startDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-              {project.endDate && ` - ${new Date(project.endDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}`}
+              {project.startDate && new Date(project.startDate).toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, month: 'short', year: 'numeric' })}
+              {project.endDate && ` - ${new Date(project.endDate).toLocaleDateString('en-US', { timeZone: SITE_TIME_ZONE, month: 'short', year: 'numeric' })}`}
               {project.startDate && !project.endDate && ' - Present'}
             </span>
           </div>
