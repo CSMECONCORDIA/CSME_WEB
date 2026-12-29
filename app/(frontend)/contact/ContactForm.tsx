@@ -2,10 +2,16 @@
 
 import { useState } from 'react'
 import { sendContactEmail } from './actions'
+import { Turnstile } from './Turnstile'
+
+// Public by design; set at build time, so changing it needs a redeploy.
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
 export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [message, setMessage] = useState('')
+  const [humanChecked, setHumanChecked] = useState(!TURNSTILE_SITE_KEY)
+  const [turnstileReset, setTurnstileReset] = useState(0)
 
   async function handleSubmit(formData: FormData) {
     setStatus('loading')
@@ -28,10 +34,17 @@ export function ContactForm() {
       setStatus('error')
       setMessage('Something went wrong. Please try again.')
     }
+    // Each Turnstile pass works only once, so get a fresh one for the next message.
+    if (TURNSTILE_SITE_KEY) setTurnstileReset((n) => n + 1)
   }
 
   return (
     <form id="contact-form" action={handleSubmit} className="space-y-6">
+      {/* Bot trap: hidden from people, so only bots fill it in */}
+      <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+        <label htmlFor="website">Leave this empty</label>
+        <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
       {/* Name */}
       <div>
         <label
@@ -46,6 +59,7 @@ export function ContactForm() {
           id="name"
           name="name"
           required
+          maxLength={100}
           className="form-input"
           placeholder="Your name"
         />
@@ -65,6 +79,7 @@ export function ContactForm() {
           id="email"
           name="email"
           required
+          maxLength={254}
           className="form-input"
           placeholder="your.email@example.com"
         />
@@ -108,11 +123,17 @@ export function ContactForm() {
           id="message"
           name="message"
           required
+          maxLength={5000}
           rows={6}
           className="form-input form-textarea"
           placeholder="Tell us how we can help you..."
         />
       </div>
+
+      {/* Human check */}
+      {TURNSTILE_SITE_KEY && (
+        <Turnstile siteKey={TURNSTILE_SITE_KEY} onReadyChange={setHumanChecked} resetKey={turnstileReset} />
+      )}
 
       {/* Status Message */}
       {message && (
@@ -130,7 +151,7 @@ export function ContactForm() {
       {/* Submit Button */}
       <button
         type="submit"
-        disabled={status === 'loading'}
+        disabled={status === 'loading' || !humanChecked}
         className="btn-primary w-full justify-center disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {status === 'loading' ? (
