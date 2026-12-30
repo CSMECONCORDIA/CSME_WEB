@@ -124,7 +124,7 @@ export function ContactFormSection({ children }: { children: ReactNode }) {
     <FadeIn direction="left">
       <div>
         <h2
-          className="text-3xl font-bold text-slate-900 mb-8"
+          className="text-3xl font-bold text-slate-900 dark:text-white mb-8"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Send Us a Message

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
 @custom-variant dark (&:where(.dark, .dark *));
 @import "tailwindcss";
 
@@ -376,6 +375,8 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   padding: 1rem;
   background: white;
+  color: #0f172a;
+  color-scheme: light; /* the box stays white in dark mode */
   border: 2px solid #e2e8f0;
   font-family: var(--font-body);
   font-size: 1rem;
@@ -389,7 +390,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .form-input::placeholder {
-  color: #94a3b8;
+  color: #475569;
 }
 
 .form-textarea {
