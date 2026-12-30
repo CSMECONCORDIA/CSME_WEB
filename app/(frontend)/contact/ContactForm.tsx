@@ -49,7 +49,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="name"
-          className="block text-sm font-medium text-slate-700 mb-2"
+          className="block text-sm font-medium text-slate-900 dark:text-slate-100 mb-2"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Full Name *
@@ -69,7 +69,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="email"
-          className="block text-sm font-medium text-slate-700 mb-2"
+          className="block text-sm font-medium text-slate-900 dark:text-slate-100 mb-2"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Email Address *
@@ -89,7 +89,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="subject"
-          className="block text-sm font-medium text-slate-700 mb-2"
+          className="block text-sm font-medium text-slate-900 dark:text-slate-100 mb-2"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Subject *
@@ -114,7 +114,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="message"
-          className="block text-sm font-medium text-slate-700 mb-2"
+          className="block text-sm font-medium text-slate-900 dark:text-slate-100 mb-2"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           Message *
